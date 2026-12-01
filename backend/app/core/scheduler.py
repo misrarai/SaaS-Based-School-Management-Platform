@@ -7,6 +7,7 @@ test suite never spawns background threads against the dev database.
 """
 
 import logging
+import os
 from datetime import date, timedelta
 
 from apscheduler.schedulers.background import BackgroundScheduler
@@ -101,7 +102,10 @@ def mark_overdue_invoices_job() -> None:
 
 
 def start_scheduler() -> None:
-    if settings.ENVIRONMENT == "testing" or scheduler.running:
+    # Vercel functions are request driven and may be suspended between requests. Run
+    # scheduled work through the authenticated Vercel Cron routes instead of spawning
+    # a background scheduler in every serverless instance.
+    if settings.ENVIRONMENT == "testing" or os.environ.get("VERCEL") == "1" or scheduler.running:
         return
     scheduler.add_job(
         generate_monthly_invoices_job, "cron", day=1, hour=0, minute=30,

@@ -18,14 +18,14 @@ from app.services.email_service import EmailService
 from app.services.sms_service import SmsService
 from app.services.whatsapp_service import WhatsAppService
 
-SAMPLE_CTX = {
-    "student_name": "Ali Khan",
-    "class": "Grade 5",
-    "date": "2026-10-12",
-    "amount": "5000",
-    "due_date": "2026-10-20",
-    "invoice": "INV-0001",
-    "exam": "Mid Term 2026",
+PREVIEW_CTX = {
+    "student_name": "Student Name",
+    "class": "Class",
+    "date": "Date",
+    "amount": "Amount",
+    "due_date": "Due Date",
+    "invoice": "Invoice Number",
+    "exam": "Exam Name",
 }
 
 
@@ -156,7 +156,7 @@ class AutomationService:
 
     def test_rule(self, tenant_id: uuid.UUID, rule_id: uuid.UUID) -> dict:
         rule = self._get(tenant_id, rule_id)
-        preview = render_template(rule.message_template, SAMPLE_CTX)
+        preview = render_template(rule.message_template, PREVIEW_CTX)
         reach = self._reachable_parent_count(tenant_id, rule.channel)
         gated = (rule.channel == "sms" and not self.sms.is_configured()) or (
             rule.channel == "email" and not self.email.is_configured()

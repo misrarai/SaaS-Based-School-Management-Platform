@@ -18,9 +18,9 @@ def test_automation_rule_crud_and_test(client):
     assert len(client.get(f"{BASE}/rules", headers=headers).json()) == 1
     assert len(client.get(f"{BASE}/rules?event=payment_verified", headers=headers).json()) == 0
 
-    # test renders the template with sample tokens
+    # test renders the template with neutral preview values, not a fake student's details
     tested = client.post(f"{BASE}/rules/{rule['id']}/test", headers=headers).json()
-    assert "Ali Khan" in tested["preview"] and "2026-10-12" in tested["preview"]
+    assert "Student Name" in tested["preview"] and "Date" in tested["preview"]
     assert "not configured" in tested["detail"]  # SMS gateway off in testing
 
     # update (deactivate) + validation

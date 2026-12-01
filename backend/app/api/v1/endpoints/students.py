@@ -18,7 +18,7 @@ from app.schemas.student_import import StudentImportResult
 from app.services.document_service import DocumentService
 from app.services.notification_service import NotificationService
 from app.services.parent_service import ParentService
-from app.services.student_import_service import StudentImportService, build_sample_template
+from app.services.student_import_service import StudentImportService, build_import_template
 from app.services.student_service import StudentService
 
 router = APIRouter(prefix="/students", tags=["students"])
@@ -60,11 +60,11 @@ def get_next_admission_number(
 def download_import_sample(
     current_user: User = Depends(require_role(RoleEnum.ADMIN, RoleEnum.TEACHER)),
 ) -> StreamingResponse:
-    buffer = build_sample_template()
+    buffer = build_import_template()
     return StreamingResponse(
         buffer,
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        headers={"Content-Disposition": "attachment; filename=student_import_sample.xlsx"},
+        headers={"Content-Disposition": "attachment; filename=student_import_template.xlsx"},
     )
 
 

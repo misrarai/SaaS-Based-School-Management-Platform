@@ -8,12 +8,13 @@ from alembic import context
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
-from app.core.config import settings  # noqa: E402
+from app.core.config import normalize_database_url, settings  # noqa: E402
 from app.db.base import Base  # noqa: E402
 from app import models  # noqa: E402,F401  (ensures every model is registered on Base.metadata)
 
 config = context.config
-config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
+# ConfigParser treats URL-encoded percent signs as interpolation tokens unless escaped.
+config.set_main_option("sqlalchemy.url", normalize_database_url(settings.DATABASE_URL).replace("%", "%%"))
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)

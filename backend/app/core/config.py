@@ -6,6 +6,15 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 _INSECURE_JWT_DEFAULT = "change-me-in-.env-this-is-not-a-secure-default"
 
 
+def normalize_database_url(url: str) -> str:
+    """Use the installed psycopg v3 driver for common provider PostgreSQL URLs."""
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg://" + url.removeprefix("postgres://")
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url.removeprefix("postgresql://")
+    return url
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
@@ -56,6 +65,8 @@ class Settings(BaseSettings):
 
     # Public app URL used to build links inside verification/reset emails.
     FRONTEND_URL: str = "http://localhost:5173"
+    # Used to authenticate Vercel Cron requests; leave unset for non-Vercel deployments.
+    CRON_SECRET: str | None = None
 
     # Off by default so admin-provisioned teacher/student/parent accounts (the vast majority —
     # nobody but the admin clicks a link on their behalf) are never locked out. Only the
