@@ -4,17 +4,18 @@
  *   adminNavItems: [..., libraryAdminNav]; studentNavItems: [..., libraryStudentNav]; etc.
  * Each page already appends its own nav entry (deduplicated) so the module works before nav wiring.
  */
+import { lazy } from "react";
 import type { ReactNode } from "react";
 import { ProtectedRoute } from "../auth/ProtectedRoute";
 import type { Role } from "../api/auth";
-import { LibraryCataloguePage } from "./admin/library/CataloguePage";
-import { LibraryCirculationPage } from "./admin/library/CirculationPage";
-import { LibraryReservationsPage } from "./admin/library/ReservationsPage";
-import { LibraryOverdueFinesPage } from "./admin/library/OverdueFinesPage";
-import { LibrarySettingsPage } from "./admin/library/LibrarySettingsPage";
-import { StudentLibraryPage } from "./student/library/StudentLibraryPage";
-import { TeacherLibraryPage } from "./teacher/library/TeacherLibraryPage";
-import { ParentLibraryPage } from "./parent/library/ParentLibraryPage";
+const LibraryCataloguePage = lazy(() => import('./admin/library/CataloguePage').then((module) => ({ default: module.LibraryCataloguePage })));
+const LibraryCirculationPage = lazy(() => import('./admin/library/CirculationPage').then((module) => ({ default: module.LibraryCirculationPage })));
+const LibraryReservationsPage = lazy(() => import('./admin/library/ReservationsPage').then((module) => ({ default: module.LibraryReservationsPage })));
+const LibraryOverdueFinesPage = lazy(() => import('./admin/library/OverdueFinesPage').then((module) => ({ default: module.LibraryOverdueFinesPage })));
+const LibrarySettingsPage = lazy(() => import('./admin/library/LibrarySettingsPage').then((module) => ({ default: module.LibrarySettingsPage })));
+const StudentLibraryPage = lazy(() => import('./student/library/StudentLibraryPage').then((module) => ({ default: module.StudentLibraryPage })));
+const TeacherLibraryPage = lazy(() => import('./teacher/library/TeacherLibraryPage').then((module) => ({ default: module.TeacherLibraryPage })));
+const ParentLibraryPage = lazy(() => import('./parent/library/ParentLibraryPage').then((module) => ({ default: module.ParentLibraryPage })));
 
 export { libraryAdminNav, libraryParentNav, libraryStudentNav, libraryTeacherNav } from "./libraryShared";
 

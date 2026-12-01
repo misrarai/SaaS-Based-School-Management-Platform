@@ -25,28 +25,14 @@ import { AppShell } from "../../../components/AppShell";
 import { adminNavItems } from "../adminNav";
 import { listStudents, type Student } from "../../../api/students";
 import { listClasses } from "../../../api/classes";
-import { apiClient } from "../../../api/client";
-
-interface SendEmailPayload {
-  student_id: string;
-  subject: string;
-  body: string;
-}
-
-function sendEmailToParent(payload: SendEmailPayload) {
-  return apiClient.post("/communication/messages/send-to-parent", payload).then((r) => r.data);
-}
+import { sendNotification, type NotificationChannel } from "../../../api/notifications";
+import { apiErrorMessage } from "../../../lib/apiError";
 
 function getParentPhone(student: Student) {
-  return (student.admission_detail as any)?.contact_phone
-    || (student.admission_detail as any)?.guardian_phone
+  return student.admission_detail?.whatsapp_number
+    || student.admission_detail?.guardian_mobile
+    || student.admission_detail?.father_mobile
     || null;
-}
-
-function makeWhatsAppLink(phone: string, message: string) {
-  const clean = phone.replace(/[^0-9+]/g, "");
-  const encoded = encodeURIComponent(message);
-  return `https://wa.me/${clean}?text=${encoded}`;
 }
 
 export function SendMessageToParentPage() {
@@ -54,7 +40,10 @@ export function SendMessageToParentPage() {
   const [studentId, setStudentId] = useState("");
   const [subject, setSubject] = useState("");
   const [body, setBody] = useState("");
-  const [emailSent, setEmailSent] = useState(false);
+  const [deliveryResult, setDeliveryResult] = useState<{
+    channel: NotificationChannel;
+    logs: Awaited<ReturnType<typeof sendNotification>>;
+  } | null>(null);
 
   const classes = useQuery({ queryKey: ["classes"], queryFn: listClasses });
   const students = useQuery({
@@ -65,20 +54,15 @@ export function SendMessageToParentPage() {
 
   const selectedStudent = (students.data ?? []).find((s) => s.id === studentId);
   const parentPhone = selectedStudent ? getParentPhone(selectedStudent) : null;
-  const parentEmail = selectedStudent?.admission_detail
-    ? (selectedStudent.admission_detail as any).parent_email || selectedStudent.email
-    : selectedStudent?.email;
-
-  const whatsAppText = subject
-    ? `*${subject}*\n\n${body}\n\n— School Management`
-    : body;
-
-  const sendEmail = useMutation({
-    mutationFn: () => sendEmailToParent({ student_id: studentId, subject, body }),
-    onSuccess: () => {
-      setEmailSent(true);
-      setTimeout(() => setEmailSent(false), 4000);
-    },
+  const sendMessage = useMutation({
+    mutationFn: (channel: NotificationChannel) =>
+      sendNotification({
+        student_id: studentId,
+        title: subject.trim(),
+        message: body.trim(),
+        channel,
+      }),
+    onSuccess: (logs, channel) => setDeliveryResult({ channel, logs }),
   });
 
   const canSend = !!studentId && !!subject.trim() && !!body.trim();
@@ -94,7 +78,8 @@ export function SendMessageToParentPage() {
         </Stack>
 
         <Typography variant="body2" color="text.secondary">
-          Select a student, write your message, then send it via Email or share via WhatsApp.
+          Select a student, write your message, then send it through the school's configured email or WhatsApp service.
+          The backend delivers it to parent accounts linked to the selected student.
         </Typography>
 
         <Card variant="outlined">
@@ -126,7 +111,10 @@ export function SendMessageToParentPage() {
                   <MenuItem value="">— choose student —</MenuItem>
                   {(students.data ?? []).map((s) => (
                     <MenuItem key={s.id} value={s.id}>
-                      {s.full_name} {s.class_grade ? `· ${s.class_grade}` : ""}
+                      {s.full_name}{" "}
+                      {s.class_grade_id
+                        ? `· ${(classes.data ?? []).find((classGrade) => classGrade.id === s.class_grade_id)?.name ?? ""}`
+                        : ""}
                     </MenuItem>
                   ))}
                 </Select>
@@ -151,8 +139,7 @@ export function SendMessageToParentPage() {
                       </Typography>
                       <Typography variant="caption" color="text.secondary">
                         Guardian: {selectedStudent.guardian_name || "—"}
-                        {parentEmail ? ` · ${parentEmail}` : ""}
-                        {parentPhone ? ` · 📱 ${parentPhone}` : ""}
+                        {parentPhone ? ` · Admission contact: ${parentPhone}` : ""}
                       </Typography>
                     </Box>
                   </Stack>
@@ -205,16 +192,29 @@ export function SendMessageToParentPage() {
                 </Stack>
               </Box>
 
-              {emailSent && (
-                <Alert severity="success" icon={<CheckCircleIcon />}>
-                  Email sent successfully!
-                </Alert>
-              )}
+              {deliveryResult && (() => {
+                const sentCount = deliveryResult.logs.filter((log) => log.status === "sent").length;
+                const severity = sentCount === deliveryResult.logs.length && sentCount > 0
+                  ? "success"
+                  : sentCount > 0
+                    ? "warning"
+                    : "error";
+                return (
+                  <Alert severity={severity} icon={severity === "success" ? <CheckCircleIcon /> : undefined}>
+                    {sentCount > 0
+                      ? `Sent via ${deliveryResult.channel} to ${sentCount} parent account(s).`
+                      : `Message not sent via ${deliveryResult.channel}.`}
+                    {deliveryResult.logs.filter((log) => log.detail).map((log) => (
+                      <Typography key={log.id} variant="body2" sx={{ mt: 0.5 }}>
+                        {log.recipient_email || log.recipient_phone || "Parent account"}: {log.detail}
+                      </Typography>
+                    ))}
+                  </Alert>
+                );
+              })()}
 
-              {sendEmail.isError && (
-                <Alert severity="error">
-                  Failed to send email. Please try again.
-                </Alert>
+              {sendMessage.isError && (
+                <Alert severity="error">{apiErrorMessage(sendMessage.error, "Failed to send. Please try again.")}</Alert>
               )}
 
               {/* Action buttons */}
@@ -223,21 +223,24 @@ export function SendMessageToParentPage() {
                 <Button
                   variant="contained"
                   startIcon={<EmailIcon />}
-                  disabled={!canSend || sendEmail.isPending}
-                  onClick={() => sendEmail.mutate()}
+                  disabled={!canSend || sendMessage.isPending}
+                  onClick={() => {
+                    setDeliveryResult(null);
+                    sendMessage.mutate("email");
+                  }}
                   sx={{ flex: 1 }}
                 >
-                  {sendEmail.isPending ? "Sending…" : "Send via Email"}
+                  {sendMessage.isPending ? "Sending…" : "Send via Email"}
                 </Button>
 
                 {/* WhatsApp button */}
                 <Button
                   variant="contained"
                   startIcon={<WhatsAppIcon />}
-                  disabled={!canSend}
+                  disabled={!canSend || sendMessage.isPending}
                   onClick={() => {
-                    const phone = parentPhone || "923001234567"; // fallback
-                    window.open(makeWhatsAppLink(phone, whatsAppText), "_blank");
+                    setDeliveryResult(null);
+                    sendMessage.mutate("whatsapp");
                   }}
                   sx={{
                     flex: 1,
@@ -245,13 +248,13 @@ export function SendMessageToParentPage() {
                     "&:hover": { bgcolor: "#1ebe57" },
                   }}
                 >
-                  Share via WhatsApp
+                  Send via WhatsApp
                 </Button>
               </Stack>
 
-              {!parentPhone && selectedStudent && (
+              {selectedStudent && (
                 <Typography variant="caption" color="text.secondary">
-                  💡 WhatsApp button will open WhatsApp. If parent phone is not saved, enter the number manually in WhatsApp.
+                  Delivery uses the contact details on linked parent accounts. The admission contact shown above is informational.
                 </Typography>
               )}
             </Stack>

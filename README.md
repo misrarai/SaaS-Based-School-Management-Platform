@@ -88,7 +88,7 @@ python -m venv venv
 venv\Scripts\activate        # Windows
 # source venv/bin/activate   # macOS/Linux
 
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 
 copy .env.example .env       # Windows
 # cp .env.example .env       # macOS/Linux
@@ -127,6 +127,17 @@ The app will be available at `http://localhost:5173`.
 cd backend
 pytest
 ```
+
+## Deploy the frontend and backend separately on Vercel
+
+Create one Vercel project for each app from this repository:
+
+- **Frontend project:** set Root Directory to `frontend`. Set `VITE_API_BASE_URL` to the public backend URL ending in `/api/v1`, for example `https://your-backend.vercel.app/api/v1`. Set it for Production. The Vite config rejects a missing, local, non-HTTPS, or incorrectly versioned URL in production builds. Preview builds also need a valid API URL; to use previews, configure a preview backend and allow the preview frontend origin in that backend's CORS settings.
+- **Backend project:** set Root Directory to `backend`. For Production, add `ENVIRONMENT=production`, a PostgreSQL `DATABASE_URL`, a strong `JWT_SECRET`, `CRON_SECRET`, and `CORS_ORIGINS` containing the exact frontend production origin, for example `["https://your-frontend.vercel.app"]`. Set `FRONTEND_URL` to that frontend origin too. The deployment runs Alembic only for Production builds; Preview builds do not touch the production database. Give Preview a separate database if you deploy backend previews.
+
+The database URL must be available to the backend's Production build so Alembic upgrades the persistent PostgreSQL database. Alembic applies only revisions that are not already installed. The three Vercel Cron jobs use `CRON_SECRET` to run monthly invoice generation, fee reminders, and overdue-invoice updates. After the first migration, create the initial platform super-admin from the backend CLI with `python -m app.cli create-super-admin`; it prompts for account details and does not insert a hard-coded account.
+
+Vercel Functions have a read-only filesystem. The current upload service stores files on the local filesystem, so configure durable object storage before using uploads in a Vercel deployment; otherwise uploads will not persist. The Python function request-size limit also means large uploads need a direct-to-object-storage flow.
 
 ## Environment Variables
 

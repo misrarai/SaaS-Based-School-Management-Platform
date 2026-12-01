@@ -21,7 +21,7 @@ import { AppShell } from "../../../components/AppShell";
 import { adminNavItems } from "../adminNav";
 import { StudentsActionBar } from "./StudentsActionBar";
 import { listClasses, listSections } from "../../../api/classes";
-import { downloadImportSample, importStudents, type StudentImportResult } from "../../../api/students";
+import { downloadImportTemplate, importStudents, type StudentImportResult } from "../../../api/students";
 
 export function ImportStudentsPage() {
   const classesQuery = useQuery({ queryKey: ["classes"], queryFn: listClasses });
@@ -97,8 +97,8 @@ export function ImportStudentsPage() {
             <Box>
               <Typography variant="body2" sx={{ mb: 0.5 }}>
                 Upload Excel file (
-                <Link component="button" type="button" onClick={() => downloadImportSample()}>
-                  Download Sample File
+                <Link component="button" type="button" onClick={() => downloadImportTemplate()}>
+                  Download Blank Template
                 </Link>
                 )
               </Typography>

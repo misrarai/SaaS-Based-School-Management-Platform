@@ -138,17 +138,16 @@ export function importStudents(file: File, classGradeId: string, sectionId?: str
   return apiClient
     .post<StudentImportResult>("/students/import", formData, {
       params: { class_grade_id: classGradeId, section_id: sectionId || undefined },
-      headers: { "Content-Type": "multipart/form-data" },
     })
     .then((res) => res.data);
 }
 
-export async function downloadImportSample() {
+export async function downloadImportTemplate() {
   const response = await apiClient.get("/students/import/sample", { responseType: "blob" });
   const url = window.URL.createObjectURL(new Blob([response.data]));
   const link = document.createElement("a");
   link.href = url;
-  link.download = "student_import_sample.xlsx";
+  link.download = "student_import_template.xlsx";
   document.body.appendChild(link);
   link.click();
   link.remove();

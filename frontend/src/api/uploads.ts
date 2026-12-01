@@ -4,7 +4,7 @@ export function uploadImage(file: File) {
   const formData = new FormData();
   formData.append("file", file);
   return apiClient
-    .post<{ url: string }>("/uploads/images", formData, { headers: { "Content-Type": "multipart/form-data" } })
+    .post<{ url: string }>("/uploads/images", formData)
     .then((res) => res.data.url);
 }
 
@@ -12,7 +12,7 @@ export function uploadDocument(file: File) {
   const formData = new FormData();
   formData.append("file", file);
   return apiClient
-    .post<{ url: string }>("/uploads/documents", formData, { headers: { "Content-Type": "multipart/form-data" } })
+    .post<{ url: string }>("/uploads/documents", formData)
     .then((res) => res.data.url);
 }
 

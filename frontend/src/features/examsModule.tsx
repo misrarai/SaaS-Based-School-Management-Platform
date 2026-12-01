@@ -5,19 +5,20 @@
  *   studentNavItems: [..., examsStudentNav]; parentNavItems: [..., examsParentNav]
  * Route elements are already wrapped in ProtectedRoute for the right role.
  */
+import { lazy } from "react";
 import type { ReactNode } from "react";
 import HistoryEduIcon from "@mui/icons-material/HistoryEduOutlined";
 import { ProtectedRoute } from "../auth/ProtectedRoute";
 import type { Role } from "../api/auth";
 import type { NavItem } from "../components/AppShell";
-import { ExamsPage } from "./admin/exams/ExamsPage";
-import { GradingSchemesPage } from "./admin/exams/GradingSchemesPage";
-import { DatesheetPage } from "./admin/exams/DatesheetPage";
-import { MarksEntryPage } from "./admin/exams/MarksEntryPage";
-import { ResultsPage } from "./admin/exams/ResultsPage";
-import { TeacherMarksEntryPage } from "./teacher/exams/TeacherMarksEntryPage";
-import { MyResultsPage } from "./student/exams/MyResultsPage";
-import { ParentResultsPage } from "./parent/exams/ParentResultsPage";
+const ExamsPage = lazy(() => import('./admin/exams/ExamsPage').then((module) => ({ default: module.ExamsPage })));
+const GradingSchemesPage = lazy(() => import('./admin/exams/GradingSchemesPage').then((module) => ({ default: module.GradingSchemesPage })));
+const DatesheetPage = lazy(() => import('./admin/exams/DatesheetPage').then((module) => ({ default: module.DatesheetPage })));
+const MarksEntryPage = lazy(() => import('./admin/exams/MarksEntryPage').then((module) => ({ default: module.MarksEntryPage })));
+const ResultsPage = lazy(() => import('./admin/exams/ResultsPage').then((module) => ({ default: module.ResultsPage })));
+const TeacherMarksEntryPage = lazy(() => import('./teacher/exams/TeacherMarksEntryPage').then((module) => ({ default: module.TeacherMarksEntryPage })));
+const MyResultsPage = lazy(() => import('./student/exams/MyResultsPage').then((module) => ({ default: module.MyResultsPage })));
+const ParentResultsPage = lazy(() => import('./parent/exams/ParentResultsPage').then((module) => ({ default: module.ParentResultsPage })));
 
 export interface ExamsRoute {
   path: string;

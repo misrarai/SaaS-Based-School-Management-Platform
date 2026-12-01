@@ -1,8 +1,17 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from "axios";
 import { tokenStorage } from "../lib/storage";
 
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim()
+  || (import.meta.env.DEV ? "http://localhost:8000/api/v1" : undefined);
+
+if (!configuredApiBaseUrl) {
+  throw new Error("VITE_API_BASE_URL is required to connect the frontend to the backend.");
+}
+
+const apiBaseUrl = configuredApiBaseUrl.replace(/\/+$/, "");
+
 export const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000/api/v1",
+  baseURL: apiBaseUrl,
 });
 
 apiClient.interceptors.request.use((config) => {
