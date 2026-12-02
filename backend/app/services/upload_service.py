@@ -10,14 +10,29 @@ Security measures applied to every upload:
                              path-traversal and name-collision attacks.
 """
 
+import tempfile
 import uuid
 from pathlib import Path
 
 from fastapi import UploadFile
 
+from app.core.config import is_serverless, settings
 from app.core.exceptions import DomainError
 
-UPLOAD_ROOT = Path(__file__).resolve().parents[1] / "static" / "uploads"
+
+def _resolve_upload_root() -> Path:
+    if settings.UPLOAD_DIR:
+        return Path(settings.UPLOAD_DIR)
+    if is_serverless():
+        # The deployed code directory is read-only on Vercel; /tmp is the only writable place.
+        # Files there disappear when the instance is recycled — use object storage
+        # (Vercel Blob / S3) for permanent uploads.
+        return Path(tempfile.gettempdir()) / "uploads"
+    return Path(__file__).resolve().parents[1] / "static" / "uploads"
+
+
+# Served by main.py at /static/uploads.
+UPLOAD_ROOT = _resolve_upload_root()
 
 # ── size limits ──────────────────────────────────────────────────────────────
 MAX_IMAGE_BYTES = 5 * 1024 * 1024       # 5 MB

@@ -1,13 +1,25 @@
+import json
+import os
 from functools import lru_cache
+from typing import Annotated
 
-from pydantic import model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import AliasChoices, Field, field_validator, model_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 _INSECURE_JWT_DEFAULT = "change-me-in-.env-this-is-not-a-secure-default"
 
 
+def is_serverless() -> bool:
+    """True when running inside a Vercel serverless function (read-only code dir, no long-lived
+    processes). Vercel sets VERCEL=1 in every build and runtime environment."""
+    return os.environ.get("VERCEL") == "1"
+
+
 def normalize_database_url(url: str) -> str:
     """Use the installed psycopg v3 driver for common provider PostgreSQL URLs."""
+    url = url.strip().strip('"').strip("'")
+    if url.startswith("postgresql+psycopg2://"):
+        return "postgresql+psycopg://" + url.removeprefix("postgresql+psycopg2://")
     if url.startswith("postgres://"):
         return "postgresql+psycopg://" + url.removeprefix("postgres://")
     if url.startswith("postgresql://"):
@@ -54,14 +66,47 @@ class Settings(BaseSettings):
     APP_NAME: str = "Online Teaching Academy Management & Learning Platform"
     ENVIRONMENT: str = "development"
 
-    DATABASE_URL: str = "sqlite:///./app.db"
+    # DATABASE_URL wins; otherwise fall back to POSTGRES_URL, which the Vercel Neon/Supabase
+    # integrations add automatically (Neon's POSTGRES_URL is already the pooled connection).
+    DATABASE_URL: str = Field(
+        default="sqlite:///./app.db",
+        validation_alias=AliasChoices("DATABASE_URL", "POSTGRES_URL"),
+    )
 
     JWT_SECRET: str = _INSECURE_JWT_DEFAULT
     JWT_ALGORITHM: str = "HS256"
     JWT_ACCESS_EXPIRE_MINUTES: int = 15
     JWT_REFRESH_EXPIRE_DAYS: int = 14
 
-    CORS_ORIGINS: list[str] = ["http://localhost:5173"]
+    # Accepts a JSON list (["https://a.com","https://b.com"]) or a comma-separated string
+    # (https://a.com,https://b.com) so it is hard to get wrong in the Vercel dashboard.
+    CORS_ORIGINS: Annotated[list[str], NoDecode] = ["http://localhost:5173"]
+    # Optional regex for extra allowed origins, e.g. Vercel preview deployments:
+    # ^https://my-frontend(-[a-z0-9-]+)?\.vercel\.app$
+    CORS_ORIGIN_REGEX: str | None = None
+
+    # Run `alembic upgrade head` automatically when the app starts. Always on for Vercel
+    # deployments (see app/db/migrate.py); set true to enable it on any other server.
+    AUTO_MIGRATE: bool = False
+
+    # Where uploaded files are written. Empty = app/static/uploads locally and /tmp/uploads on
+    # Vercel (the only writable directory there — files are NOT permanent on serverless).
+    UPLOAD_DIR: str | None = None
+
+    @field_validator("CORS_ORIGINS", mode="before")
+    @classmethod
+    def _parse_cors_origins(cls, value: object) -> object:
+        if isinstance(value, str):
+            raw = value.strip()
+            if raw.startswith("["):
+                value = json.loads(raw)
+            else:
+                value = [part for part in raw.split(",")]
+        if isinstance(value, list):
+            # Browsers send the Origin header without a trailing slash; a stray "/" would
+            # silently break CORS, so normalise it away.
+            return [str(o).strip().strip('"').rstrip("/") for o in value if str(o).strip()]
+        return value
 
     # Public app URL used to build links inside verification/reset emails.
     FRONTEND_URL: str = "http://localhost:5173"

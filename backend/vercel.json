@@ -1,9 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "if [ \"$VERCEL_ENV\" = production ]; then python -m alembic upgrade head; fi",
   "functions": {
     "app/main.py": {
-      "excludeFiles": "{tests/**,alembic/**,**/__pycache__/**,**/*.pyc,*.db}"
+      "maxDuration": 60,
+      "excludeFiles": "{tests/**,venv/**,myenv/**,.venv/**,**/__pycache__/**,**/*.pyc,*.db,app/static/uploads/**}"
     }
   },
   "crons": [
