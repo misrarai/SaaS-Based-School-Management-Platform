@@ -37,8 +37,8 @@ import {
   type TransportRoute,
   type TransportStop,
 } from "../../../api/transport";
-import { adminNavWithTransportHostel } from "../../transportHostelNav";
-import { PageHeader, fmtMoney, orNull } from "../../transportHostelUi";
+import { adminNavWithTransportHostel } from "../../navigation/transportHostelNav";
+import { PageHeader, fmtMoney, orNull } from "../../shared/transportHostelUi";
 
 const EMPTY_ROUTE = { name: "", code: "", vehicle_id: "", start_point: "", description: "", status: "active" as TransportRoute["status"] };
 const EMPTY_STOP = { name: "", stop_order: "1", pickup_time: "", drop_time: "", monthly_fare: "" };

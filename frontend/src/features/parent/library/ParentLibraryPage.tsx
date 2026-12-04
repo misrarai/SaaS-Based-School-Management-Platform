@@ -10,7 +10,7 @@ import {
   formatMoney,
   libraryParentNav,
   withLibraryNav,
-} from "../../libraryShared";
+} from "../../shared/libraryShared";
 
 const navItems = withLibraryNav(parentNavItems, libraryParentNav);
 

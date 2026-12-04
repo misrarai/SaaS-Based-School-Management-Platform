@@ -35,8 +35,8 @@ import {
   vacateHostelAllocation,
   type HostelAllocation,
 } from "../../../api/hostel";
-import { adminNavWithTransportHostel } from "../../transportHostelNav";
-import { PageHeader, TabButtons, fmtDate, fmtMoney, orNull, todayIso } from "../../transportHostelUi";
+import { adminNavWithTransportHostel } from "../../navigation/transportHostelNav";
+import { PageHeader, TabButtons, fmtDate, fmtMoney, orNull, todayIso } from "../../shared/transportHostelUi";
 import { MonthlyFeesPanel } from "../transport/TransportFeesPage";
 
 type Tab = "active" | "vacated" | "all" | "fees";

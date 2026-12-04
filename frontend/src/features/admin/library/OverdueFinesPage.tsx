@@ -27,7 +27,7 @@ import {
   libraryErrorMessage,
   settleLibraryFine,
 } from "../../../api/library";
-import { IssuesTable, StatTile, formatMoney, libraryAdminNav, withLibraryNav } from "../../libraryShared";
+import { IssuesTable, StatTile, formatMoney, libraryAdminNav, withLibraryNav } from "../../shared/libraryShared";
 
 const navItems = withLibraryNav(adminNavItems, libraryAdminNav);
 

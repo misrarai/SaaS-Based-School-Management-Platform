@@ -21,8 +21,8 @@ import {
 } from "@mui/material";
 import LocalLibraryIcon from "@mui/icons-material/LocalLibraryOutlined";
 import SearchIcon from "@mui/icons-material/Search";
-import { AppShell, type NavItem } from "../components/AppShell";
-import { darkTableHeadSx } from "../components/tableStyles";
+import { AppShell, type NavItem } from "../../components/AppShell";
+import { darkTableHeadSx } from "../../components/tableStyles";
 import {
   cancelReservation,
   getMyLibrary,
@@ -36,7 +36,7 @@ import {
   type FineStatus,
   type Reservation,
   type ReservationStatus,
-} from "../api/library";
+} from "../../api/library";
 
 // ------------------------------------------------------------------ navigation
 export const libraryAdminNav: NavItem = {

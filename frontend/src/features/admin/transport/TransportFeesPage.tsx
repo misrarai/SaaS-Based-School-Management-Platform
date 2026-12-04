@@ -21,8 +21,8 @@ import { darkTableHeadSx } from "../../../components/tableStyles";
 import { apiErrorMessage } from "../../../lib/apiError";
 import { generateTransportFees, listTransportFees, type FeeGenerateResult, type TransportFeeRecord } from "../../../api/transport";
 import { generateHostelFees, listHostelFees } from "../../../api/hostel";
-import { adminNavWithTransportHostel } from "../../transportHostelNav";
-import { MONTHS, PageHeader, fmtMoney } from "../../transportHostelUi";
+import { adminNavWithTransportHostel } from "../../navigation/transportHostelNav";
+import { MONTHS, PageHeader, fmtMoney } from "../../shared/transportHostelUi";
 
 /** Monthly fee generation + issued-records list. Shared by Transport and Hostel (same shape). */
 export function MonthlyFeesPanel({ kind }: { kind: "transport" | "hostel" }) {

@@ -12,7 +12,7 @@ from openpyxl.styles import Font
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import require_role
-from app.core.payroll_pdf import SHEET_COLUMNS, period_label, render_payroll_sheet, render_payslip, sheet_rows
+from app.pdf.payroll_pdf import SHEET_COLUMNS, period_label, render_payroll_sheet, render_payslip, sheet_rows
 from app.db.session import get_db
 from app.models.payroll import LeaveRequestStatus, Payslip, PayrollRun, SalaryAdvanceStatus
 from app.models.user import RoleEnum, User

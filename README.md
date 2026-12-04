@@ -44,26 +44,38 @@ dashboards for **Admin**, **Teacher**, **Student**, and **Parent** users.
 managemt/
 ├── backend/            # FastAPI application
 │   ├── app/
-│   │   ├── api/v1/     # API routes (endpoints per resource)
-│   │   ├── core/       # config, security, rate limiting, scheduler
+│   │   ├── api/v1/     # API routes: one router file per resource in endpoints/, wired in router.py
+│   │   ├── core/       # config, security, auth dependencies, rate limiting, scheduler
 │   │   ├── db/         # database session/base
-│   │   ├── models/     # SQLAlchemy models
-│   │   ├── repositories/
-│   │   ├── schemas/    # Pydantic schemas
-│   │   └── services/   # business logic (email, WhatsApp, payments, etc.)
+│   │   ├── models/     # SQLAlchemy models (tables)
+│   │   ├── schemas/    # Pydantic schemas (request/response shapes)
+│   │   ├── repositories/ # database queries only, always tenant-scoped
+│   │   ├── services/   # business logic (rules, calculations, email, WhatsApp, payments)
+│   │   └── pdf/        # PDF renderers: pure functions, data in, PDF bytes out
 │   ├── alembic/        # database migrations
 │   ├── tests/          # pytest test suite
 │   ├── requirements.txt
 │   └── .env.example
 └── frontend/           # React + Vite application
     ├── src/
-    │   ├── api/         # API client
-    │   ├── auth/         # auth context/hooks
-    │   ├── features/     # admin / teacher / student / parent feature modules
-    │   ├── pages/
+    │   ├── api/          # API client, one file per backend resource
+    │   ├── auth/         # auth context, ProtectedRoute
+    │   ├── components/   # app shell and shared UI
+    │   ├── features/
+    │   │   ├── admin/ teacher/ student/ parent/ superAdmin/ account/   # pages per role
+    │   │   ├── modules/      # self-contained modules (exams, library): routes + nav
+    │   │   ├── navigation/   # sidebar nav groups shared across pages
+    │   │   └── shared/       # UI shared by several roles
+    │   ├── pages/        # public pages (login, register, password reset)
     │   └── routes/
+    │       ├── index.tsx     # mounts every route list below
+    │       ├── guard.tsx     # AppRoute type + guard(roles, page)
+    │       ├── public.tsx  superAdmin.tsx  teacher.tsx  student.tsx  parent.tsx  account.tsx
+    │       └── admin/        # one file per admin module (fees, people, academics, …)
     └── .env.example
 ```
+
+Request flow on the backend: **endpoint** (route, role check, input schema) → **service** (business rules) → **repository** (queries) → **model**. To add a frontend page, add one line to the matching file in `src/routes/` (and a nav entry if it should appear in the sidebar).
 
 ## Prerequisites
 

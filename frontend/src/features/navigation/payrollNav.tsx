@@ -1,6 +1,6 @@
 import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWalletOutlined";
-import type { NavItem } from "../components/AppShell";
-import { adminNavItems } from "./admin/adminNav";
+import type { NavItem } from "../../components/AppShell";
+import { adminNavItems } from "../admin/adminNav";
 
 export const payrollAdminNav: NavItem = {
   label: "Payroll & Leaves",

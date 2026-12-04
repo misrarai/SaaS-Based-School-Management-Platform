@@ -38,8 +38,8 @@ import {
   type HostelRoom,
   type HostelType,
 } from "../../../api/hostel";
-import { adminNavWithTransportHostel } from "../../transportHostelNav";
-import { PageHeader, fmtMoney, orNull } from "../../transportHostelUi";
+import { adminNavWithTransportHostel } from "../../navigation/transportHostelNav";
+import { PageHeader, fmtMoney, orNull } from "../../shared/transportHostelUi";
 
 const EMPTY_HOSTEL = { name: "", hostel_type: "boys" as HostelType, warden_name: "", warden_phone: "", address: "", status: "active" as Hostel["status"] };
 const EMPTY_ROOM = { room_number: "", floor: "", room_type: "", capacity: "", monthly_fee: "", status: "active" as HostelRoom["status"] };

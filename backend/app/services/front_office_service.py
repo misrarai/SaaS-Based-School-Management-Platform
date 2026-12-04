@@ -6,7 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import DomainError, NotFoundError
-from app.core.gate_pass_pdf import render_gate_pass
+from app.pdf.gate_pass_pdf import render_gate_pass
 from app.models.academic import ClassGrade
 from app.models.front_office import (
     AdmissionEnquiry,

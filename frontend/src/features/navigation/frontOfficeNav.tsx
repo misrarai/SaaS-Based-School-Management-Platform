@@ -1,5 +1,5 @@
 import RoomServiceIcon from "@mui/icons-material/RoomServiceOutlined";
-import type { NavItem } from "../components/AppShell";
+import type { NavItem } from "../../components/AppShell";
 
 export const frontOfficeAdminNav: NavItem[] = [
   {

@@ -18,7 +18,7 @@ import { AppShell } from "../../../components/AppShell";
 import { adminNavItems } from "../adminNav";
 import { darkTableHeadSx } from "../../../components/tableStyles";
 import { listAllCopies, type CopyStatus } from "../../../api/library";
-import { CopyStatusChip } from "../../libraryShared";
+import { CopyStatusChip } from "../../shared/libraryShared";
 
 const STATUSES: (CopyStatus | "all")[] = ["all", "available", "issued", "reserved", "lost", "damaged"];
 

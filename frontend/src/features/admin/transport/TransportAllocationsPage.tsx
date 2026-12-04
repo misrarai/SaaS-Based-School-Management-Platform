@@ -34,8 +34,8 @@ import {
   listTransportAllocations,
   type PickupType,
 } from "../../../api/transport";
-import { adminNavWithTransportHostel } from "../../transportHostelNav";
-import { PageHeader, TabButtons, fmtDate, fmtMoney, orNull, todayIso } from "../../transportHostelUi";
+import { adminNavWithTransportHostel } from "../../navigation/transportHostelNav";
+import { PageHeader, TabButtons, fmtDate, fmtMoney, orNull, todayIso } from "../../shared/transportHostelUi";
 
 type StatusFilter = "active" | "inactive" | "all";
 const PICKUP_LABELS: Record<PickupType, string> = { both: "Pickup & drop", pickup: "Pickup only", drop: "Drop only" };

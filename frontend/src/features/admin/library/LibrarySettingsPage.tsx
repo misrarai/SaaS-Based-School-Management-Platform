@@ -4,7 +4,7 @@ import { Alert, Box, Button, Paper, Stack, TextField, Typography } from "@mui/ma
 import { AppShell } from "../../../components/AppShell";
 import { adminNavItems } from "../adminNav";
 import { getLibrarySettings, libraryErrorMessage, updateLibrarySettings, type LibrarySettings } from "../../../api/library";
-import { libraryAdminNav, withLibraryNav } from "../../libraryShared";
+import { libraryAdminNav, withLibraryNav } from "../../shared/libraryShared";
 
 const navItems = withLibraryNav(adminNavItems, libraryAdminNav);
 

@@ -3,7 +3,7 @@ from collections import defaultdict
 
 from sqlalchemy.orm import Session
 
-from app.core import exam_pdf_render
+from app.pdf import exam_pdf_render
 from app.core.exceptions import ConflictError, DomainError, ForbiddenError, NotFoundError
 from app.models.exam import (
     AdmitCardHold,

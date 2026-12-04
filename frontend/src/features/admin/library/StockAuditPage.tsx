@@ -35,7 +35,7 @@ import {
   libraryErrorMessage,
   type StockAudit,
 } from "../../../api/library";
-import { StatTile, CopyStatusChip } from "../../libraryShared";
+import { StatTile, CopyStatusChip } from "../../shared/libraryShared";
 
 function AuditRunner({ auditId }: { auditId: string }) {
   const qc = useQueryClient();

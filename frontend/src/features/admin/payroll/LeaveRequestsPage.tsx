@@ -35,7 +35,7 @@ import {
   type LeaveRequest,
   type LeaveStatus,
 } from "../../../api/payroll";
-import { adminNavWithPayroll } from "../../payrollNav";
+import { adminNavWithPayroll } from "../../navigation/payrollNav";
 import { EmployeeSelect, EmployeeTypeChip, LeaveStatusChip, PageHeader } from "./payrollShared";
 
 type Tab = LeaveStatus | "all";

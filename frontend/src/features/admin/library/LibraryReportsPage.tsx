@@ -18,7 +18,7 @@ import { AppShell } from "../../../components/AppShell";
 import { adminNavItems } from "../adminNav";
 import { darkTableHeadSx } from "../../../components/tableStyles";
 import { getFineReport, getLibrarySummary, getMostIssuedReport, getOverdueReport } from "../../../api/library";
-import { StatTile, formatMoney } from "../../libraryShared";
+import { StatTile, formatMoney } from "../../shared/libraryShared";
 
 export function LibraryReportsPage() {
   const [tab, setTab] = useState(0);

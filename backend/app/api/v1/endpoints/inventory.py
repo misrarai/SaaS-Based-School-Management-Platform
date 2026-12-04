@@ -42,7 +42,7 @@ from app.schemas.inventory import (
     UnitIn,
     UnitOut,
 )
-from app.services.finance_pdf import render_sale_receipt
+from app.pdf.finance_pdf import render_sale_receipt
 from app.services.inventory_service import InventoryService
 
 router = APIRouter(prefix="/inventory", tags=["inventory"])

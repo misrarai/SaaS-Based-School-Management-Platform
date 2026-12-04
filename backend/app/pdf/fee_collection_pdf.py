@@ -12,7 +12,7 @@ from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-from app.core.pdf_render import LIGHT_GREY, PRIMARY
+from app.pdf.pdf_render import LIGHT_GREY, PRIMARY
 
 COPY_LABELS = ("BANK COPY", "SCHOOL COPY", "STUDENT COPY")
 

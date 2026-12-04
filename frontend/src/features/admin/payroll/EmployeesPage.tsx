@@ -36,7 +36,7 @@ import {
   type EmployeeProfilePayload,
   type EmploymentType,
 } from "../../../api/payroll";
-import { adminNavWithPayroll } from "../../payrollNav";
+import { adminNavWithPayroll } from "../../navigation/payrollNav";
 import { EmployeeTypeChip, PageHeader } from "./payrollShared";
 
 type StatusTab = "active" | "inactive" | "all";

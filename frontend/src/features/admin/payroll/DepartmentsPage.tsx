@@ -38,7 +38,7 @@ import {
   updateDepartment,
   updateDesignation,
 } from "../../../api/payroll";
-import { adminNavWithPayroll } from "../../payrollNav";
+import { adminNavWithPayroll } from "../../navigation/payrollNav";
 import { PageHeader } from "./payrollShared";
 
 type Kind = "department" | "designation";

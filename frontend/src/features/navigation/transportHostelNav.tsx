@@ -1,7 +1,7 @@
 import DirectionsBusIcon from "@mui/icons-material/DirectionsBusOutlined";
 import HotelIcon from "@mui/icons-material/HotelOutlined";
-import type { NavItem } from "../components/AppShell";
-import { adminNavItems } from "./admin/adminNav";
+import type { NavItem } from "../../components/AppShell";
+import { adminNavItems } from "../admin/adminNav";
 
 export const transportAdminNav: NavItem = {
   label: "Transport",

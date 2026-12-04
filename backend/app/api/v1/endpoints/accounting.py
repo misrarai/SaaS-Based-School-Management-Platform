@@ -31,7 +31,7 @@ from app.schemas.accounting import (
     VoucherUpdate,
 )
 from app.services.accounting_service import AccountingService
-from app.services.finance_pdf import render_voucher
+from app.pdf.finance_pdf import render_voucher
 
 router = APIRouter(prefix="/accounting", tags=["accounting"])
 admin_only = require_role(RoleEnum.ADMIN)

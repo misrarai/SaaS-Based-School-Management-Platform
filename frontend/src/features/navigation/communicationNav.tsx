@@ -2,11 +2,11 @@ import CampaignIcon from "@mui/icons-material/CampaignOutlined";
 import MenuBookIcon from "@mui/icons-material/MenuBookOutlined";
 import ForumIcon from "@mui/icons-material/ForumOutlined";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonthOutlined";
-import type { NavItem } from "../components/AppShell";
-import { adminNavItems } from "./admin/adminNav";
-import { teacherNavItems } from "./teacher/teacherNav";
-import { studentNavItems } from "./student/studentNav";
-import { parentNavItems } from "./parent/parentNav";
+import type { NavItem } from "../../components/AppShell";
+import { adminNavItems } from "../admin/adminNav";
+import { teacherNavItems } from "../teacher/teacherNav";
+import { studentNavItems } from "../student/studentNav";
+import { parentNavItems } from "../parent/parentNav";
 
 export const communicationAdminNav: NavItem[] = [
   {

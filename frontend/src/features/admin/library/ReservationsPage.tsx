@@ -25,7 +25,7 @@ import {
   type Book,
   type LibraryMember,
 } from "../../../api/library";
-import { ReservationsTable, libraryAdminNav, withLibraryNav } from "../../libraryShared";
+import { ReservationsTable, libraryAdminNav, withLibraryNav } from "../../shared/libraryShared";
 
 const navItems = withLibraryNav(adminNavItems, libraryAdminNav);
 

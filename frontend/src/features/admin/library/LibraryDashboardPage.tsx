@@ -15,7 +15,7 @@ import { AppShell } from "../../../components/AppShell";
 import { adminNavItems } from "../adminNav";
 import { darkTableHeadSx } from "../../../components/tableStyles";
 import { getLibrarySummary, getOverdueReport, getMostIssuedReport } from "../../../api/library";
-import { StatTile, formatMoney } from "../../libraryShared";
+import { StatTile, formatMoney } from "../../shared/libraryShared";
 
 export function LibraryDashboardPage() {
   const summary = useQuery({ queryKey: ["library", "summary"], queryFn: getLibrarySummary });

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Box, Button, Paper, Stack, Typography } from "@mui/material";
 import { AppShell } from "../../../components/AppShell";
-import { adminModuleNav } from "../../communicationNav";
+import { adminModuleNav } from "../../navigation/communicationNav";
 
 export function todayIso(): string {
   const d = new Date();

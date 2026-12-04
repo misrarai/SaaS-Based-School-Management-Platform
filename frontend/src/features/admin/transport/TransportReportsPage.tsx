@@ -20,8 +20,8 @@ import {
 import { AppShell } from "../../../components/AppShell";
 import { darkTableHeadSx } from "../../../components/tableStyles";
 import { getExpiringDocuments, getRouteStrength, type ExpiringDocumentRow } from "../../../api/transport";
-import { adminNavWithTransportHostel } from "../../transportHostelNav";
-import { PageHeader, TabButtons, fmtDate } from "../../transportHostelUi";
+import { adminNavWithTransportHostel } from "../../navigation/transportHostelNav";
+import { PageHeader, TabButtons, fmtDate } from "../../shared/transportHostelUi";
 
 const KIND_LABELS: Record<ExpiringDocumentRow["kind"], string> = {
   vehicle_insurance: "Vehicle insurance",

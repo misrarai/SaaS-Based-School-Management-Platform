@@ -35,7 +35,7 @@ import {
   type Employee,
   type SalaryLine,
 } from "../../../api/payroll";
-import { adminNavWithPayroll } from "../../payrollNav";
+import { adminNavWithPayroll } from "../../navigation/payrollNav";
 import { EmployeeSelect, EmployeeTypeChip, PageHeader } from "./payrollShared";
 
 const ALLOWANCE_TYPES: Record<string, string> = {

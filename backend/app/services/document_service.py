@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.core.exceptions import NotFoundError
 from app.core.grading_scale import letter_grade
-from app.core.pdf_render import render_certificate, render_id_card, render_report_card
+from app.pdf.pdf_render import render_certificate, render_id_card, render_report_card
 from app.models.quiz import AttemptStatus
 from app.repositories.academic_repo import ClassGradeRepository
 from app.repositories.assignment_repo import AssignmentRepository, AssignmentSubmissionRepository
@@ -17,7 +17,7 @@ from app.services.attendance_service import AttendanceService
 
 class DocumentService:
     """Composes DB data for a student into printable PDFs — report card, ID card, certificate.
-    Rendering itself lives in app.core.pdf_render (pure functions, no DB access) so the layout
+    Rendering itself lives in app.pdf.pdf_render (pure functions, no DB access) so the layout
     can be tweaked without touching data-gathering logic."""
 
     def __init__(self, db: Session):

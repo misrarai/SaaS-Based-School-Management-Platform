@@ -1,5 +1,5 @@
 import { studentNavItems } from "../studentNav";
-import { BorrowerLibraryView, libraryStudentNav, withLibraryNav } from "../../libraryShared";
+import { BorrowerLibraryView, libraryStudentNav, withLibraryNav } from "../../shared/libraryShared";
 
 const navItems = withLibraryNav(studentNavItems, libraryStudentNav);
 

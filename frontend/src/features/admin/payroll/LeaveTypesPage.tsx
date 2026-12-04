@@ -25,7 +25,7 @@ import AddIcon from "@mui/icons-material/Add";
 import { AppShell } from "../../../components/AppShell";
 import { darkTableHeadSx } from "../../../components/tableStyles";
 import { apiErrorMessage, createLeaveType, listLeaveTypes, updateLeaveType, type LeaveType } from "../../../api/payroll";
-import { adminNavWithPayroll } from "../../payrollNav";
+import { adminNavWithPayroll } from "../../navigation/payrollNav";
 import { PageHeader } from "./payrollShared";
 
 interface Draft {

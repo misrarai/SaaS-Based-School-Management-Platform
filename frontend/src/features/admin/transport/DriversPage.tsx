@@ -34,8 +34,8 @@ import {
   type DriverPayload,
   type TransportDriver,
 } from "../../../api/transport";
-import { adminNavWithTransportHostel } from "../../transportHostelNav";
-import { PageHeader, fmtDate, fmtMoney, orNull, todayIso } from "../../transportHostelUi";
+import { adminNavWithTransportHostel } from "../../navigation/transportHostelNav";
+import { PageHeader, fmtDate, fmtMoney, orNull, todayIso } from "../../shared/transportHostelUi";
 
 const EMPTY = {
   full_name: "",

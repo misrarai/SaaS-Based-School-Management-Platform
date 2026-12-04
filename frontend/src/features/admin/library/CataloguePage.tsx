@@ -46,7 +46,7 @@ import {
   type Book,
   type BookFields,
 } from "../../../api/library";
-import { CopyStatusChip, StatTile, formatMoney, libraryAdminNav, withLibraryNav } from "../../libraryShared";
+import { CopyStatusChip, StatTile, formatMoney, libraryAdminNav, withLibraryNav } from "../../shared/libraryShared";
 
 const navItems = withLibraryNav(adminNavItems, libraryAdminNav);
 

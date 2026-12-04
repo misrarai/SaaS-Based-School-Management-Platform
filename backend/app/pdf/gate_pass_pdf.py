@@ -8,7 +8,7 @@ from reportlab.lib.pagesizes import A5, landscape
 from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
 
-from app.core.pdf_render import LIGHT_GREY, PRIMARY
+from app.pdf.pdf_render import LIGHT_GREY, PRIMARY
 
 
 def render_gate_pass(

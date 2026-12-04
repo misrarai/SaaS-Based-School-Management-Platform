@@ -11,7 +11,7 @@ from openpyxl import Workbook
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import ConflictError, DomainError, ForbiddenError, NotFoundError
-from app.core.fee_collection_pdf import render_family_ledger, render_fee_vouchers, render_payment_receipt
+from app.pdf.fee_collection_pdf import render_family_ledger, render_fee_vouchers, render_payment_receipt
 from app.models.family import Family
 from app.models.fee import Invoice, InvoiceStatus, InvoiceType, Payment, PaymentVerificationStatus
 from app.models.fee_collection import (

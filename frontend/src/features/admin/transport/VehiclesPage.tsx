@@ -35,8 +35,8 @@ import {
   type VehiclePayload,
   type VehicleType,
 } from "../../../api/transport";
-import { adminNavWithTransportHostel } from "../../transportHostelNav";
-import { PageHeader, fmtDate, orNull, todayIso } from "../../transportHostelUi";
+import { adminNavWithTransportHostel } from "../../navigation/transportHostelNav";
+import { PageHeader, fmtDate, orNull, todayIso } from "../../shared/transportHostelUi";
 
 const EMPTY = {
   registration_number: "",

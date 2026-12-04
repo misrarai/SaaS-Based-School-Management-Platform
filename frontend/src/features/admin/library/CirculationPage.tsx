@@ -49,7 +49,7 @@ import {
 import { listStudents } from "../../../api/students";
 import { listTeachers } from "../../../api/teachers";
 import { listStaff } from "../../../api/staff";
-import { IssuesTable, formatMoney, libraryAdminNav, withLibraryNav } from "../../libraryShared";
+import { IssuesTable, formatMoney, libraryAdminNav, withLibraryNav } from "../../shared/libraryShared";
 
 const navItems = withLibraryNav(adminNavItems, libraryAdminNav);
 
